@@ -7,6 +7,18 @@ HP = 100
 ATK = 10
 SPIRIT_STONES = 0
 STAMINA = 0
+TALENT = 1 - X
+QI_GAIN = 1
+QI_MULTIPLIER = 1
+INT = 1
+LUCK = 1
+KARMA = 0
+DEF = 1
+WILLPOWER = 1
+SPEED = 1
+LIFESPAN = 1
+BREAKTHROUGH_RATE = 1.0
+RACE = {}
 
 RESTING = False
 
@@ -16,7 +28,19 @@ def save():
         str(HP),
         str(ATK),
         str(SPIRIT_STONES),
-        str(STAMINA)
+        str(STAMINA),
+        str(TALENT),
+        str(QI_GAIN),
+        str(QI_MULTIPLIER),
+        str(INT),
+        str(LUCK),
+        str(KARMA),
+        str(DEF),
+        str(WILLPOWER),
+        str(SPEED),
+        str(LIFESPAN),
+        str(BREAKTHROUGH_RATE),
+        str(RACE)
     ]
 
     with open("save.txt", "w") as f:
@@ -50,6 +74,30 @@ def beg():
     label_stamina.configure(text=f"Stamina: {STAMINA}")
     save()
 
+def rebirth():  
+    global HP, ATK, SPIRIT_STONES, STAMINA
+    HP = 100
+    ATK = 10
+    SPIRIT_STONES = 0
+    STAMINA = 0
+    TALENT = 1
+    QI_GAIN = 1
+    QI_MULTIPLIER = 1
+    INT = 1
+    LUCK = 1
+    KARMA = 0
+    DEF = 1
+    WILLPOWER = 1
+    SPEED = 1
+    LIFESPAN = 1
+    BREAKTHROUGH_RATE = 1.0
+    RACE = {}
+    label_hp.configure(text=f"HP: {HP}")
+    label_atk.configure(text=f"ATK: {ATK}")
+    label_spt.configure(text=f"Spirit Stones: {SPIRIT_STONES}")
+    label_stamina.configure(text=f"Stamina: {STAMINA}")
+    save()
+
 
 set_appearance_mode("System")
 set_default_color_theme("blue")
@@ -63,20 +111,10 @@ tabview.pack(expand=True, padx=20, pady=20, fill=BOTH)
 
 
 tabview.add("Main")
-tabview.set("Main")
-
 tabview.add("Shop")
-tabview.set("Shop")
-
 tabview.add("Missões")
-tabview.set("Missões")
-
 tabview.add("Logs")
-tabview.set("Logs")
-
-
-
-
+tabview.add("Statistics")
 
 tabview.set("Main")
 
@@ -95,6 +133,18 @@ def load():
                 ATK = int(lines[1].strip())
                 SPIRIT_STONES = int(lines[2].strip())
                 STAMINA = int(lines[3].strip())
+                TALENT = int(lines[4].strip())
+                QI_GAIN = int(lines[5].strip())
+                QI_MULTIPLIER = int(lines[6].strip())
+                INT = int(lines[7].strip())
+                LUCK = int(lines[8].strip())
+                KARMA = int(lines[9].strip())
+                DEF = int(lines[10].strip())
+                WILLPOWER = int(lines[11].strip())
+                SPEED = int(lines[12].strip())
+                LIFESPAN = int(lines[13].strip())
+                BREAKTHROUGH_RATE = int(lines[14].strip())
+                RACE = lines[15].strip()
     except (FileNotFoundError, ValueError, IndexError):
         pass
 
@@ -113,11 +163,16 @@ label_stamina = CTkLabel(master=tabview.tab("Main"), text=f"Stamina: {STAMINA}")
 label_stamina.grid(row=3, column=0, sticky="w", padx=10, pady=5) 
 
 button_rest = CTkButton(master=tabview.tab("Main"), text="Rest", command=rest)
-button_rest.grid(row=0, column=1, sticky="w", padx=10, pady=5)
-
+button_rest.grid(row=0, column=1, sticky="ew", padx=10, pady=5)
 
 button_beg = CTkButton(master=tabview.tab("Main"), text="Beg", command=beg)
-button_beg.grid(row=1, column=1, sticky="w", padx=10, pady=5)
+button_beg.grid(row=1, column=1, sticky="ew", padx=10, pady=5)
+
+button_rebirth = CTkButton(master=tabview.tab("Main"), text="Rebirth", command=rebirth)
+button_rebirth.grid(row=2, column=1, sticky="ew", padx=10, pady=5)
+
+# Add empty row for spacing
+tabview.tab("Main").grid_rowconfigure(4, weight=1)
 
 
 
