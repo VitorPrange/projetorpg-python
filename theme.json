@@ -1,0 +1,15 @@
+{
+  "button": {
+    "colours": {
+      "normal_bg": "#3a3a3a",
+      "hovered_bg": "#505050",
+      "normal_border": "#888888",
+      "normal_text": "#ffffff"
+    },
+    "misc": {
+      "shape": "rounded_rectangle",
+      "shape_corner_radius": "10",
+      "border_width": "2"
+    }
+  }
+}

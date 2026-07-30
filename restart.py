@@ -275,6 +275,12 @@ label_atk_enemy.grid(row=1, column=0, sticky="w", padx=10, pady=5)
 
 #----------------------------------------------------------------------------------------------------------
 
+
+
+
+
+#----------------------------------------------------------------------------------------------------------
+
 frameMiddle = CTkFrame(master=container_main, width=200, height=200, fg_color="grey20")
 frameMiddle.grid(padx=20, pady=20, row=1, column=1)
 frameMiddle.grid_columnconfigure(0, weight=1)
