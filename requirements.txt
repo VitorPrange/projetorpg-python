@@ -1,0 +1,11 @@
+# IMPORTANTE: use pygame-ce, NAO pygame classico.
+# pygame_gui e pygame-ce compartilham o mesmo nome de modulo ("pygame"),
+# entao ter os dois pacotes instalados ao mesmo tempo corrompe a instalacao
+# e causa bugs silenciosos (cliques que "nao fazem nada", sem erro nenhum).
+#
+# Se voce ja tem "pygame" instalado, rode primeiro:
+#   pip uninstall pygame pygame-ce -y
+#   pip install -r requirements.txt
+
+pygame-ce>=2.5.3
+pygame_gui>=0.6.14
