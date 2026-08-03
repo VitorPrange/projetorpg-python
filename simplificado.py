@@ -30,7 +30,7 @@ SLASH_PLAYER_OFFSET = 0
 SLASH_ENEMY_OFFSET = 0
 
 
-IMG_DIR = "/home/prange/Downloads"
+IMG_DIR = "img/"
 SLASH_SIZE = (120, 120)
 
 CHARACTER_SIZE = (120, 120)
